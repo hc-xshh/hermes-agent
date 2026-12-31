@@ -24,8 +24,10 @@ from agent.model_guidance.follow_through import (
     FOLLOW_THROUGH_GUIDANCE, FOLLOW_THROUGH_MODELS, GPT_BATCH_GUIDANCE, GPT_REPLY_GUIDANCE, UNATTENDED_FOLLOW_THROUGH_GUIDANCE,
 )
 from agent.prompt_builder import (
+    CRON_RESTRAINT_GUIDANCE,
     DEFAULT_AGENT_IDENTITY, GOOGLE_MODEL_OPERATIONAL_GUIDANCE,
     HERMES_AGENT_HELP_GUIDANCE, HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS, KANBAN_GUIDANCE, CRON_PROACTIVE_GUIDANCE, CRON_PROACTIVE_GUIDANCE_GRANTED,
+    OUTCOME_REPORTING_GUIDANCE,
     PARALLEL_TOOL_CALL_GUIDANCE, PLATFORM_HINTS, SESSION_SEARCH_GUIDANCE,
     SKILLS_GUIDANCE, STEER_CHANNEL_NOTE, TASK_COMPLETION_GUIDANCE, TELEGRAM_RICH_MESSAGES_HINT,
     drain_truncation_warnings,
@@ -322,6 +324,7 @@ def _tool_guidance_block(agent: Any) -> Optional[str]:
         memory_guidance,
         SESSION_SEARCH_GUIDANCE if "session_search" in names else None,
         SKILLS_GUIDANCE if "skill_manage" in names else None,
+        CRON_RESTRAINT_GUIDANCE if "cronjob" in names else None,
         _kanban_guidance,
         _cron_guidance(agent),
     ]
@@ -697,6 +700,7 @@ def _guidance_parts(agent: Any) -> list[str]:
         parts += [
             text for flag, text in (
                 ("_task_completion_guidance", TASK_COMPLETION_GUIDANCE),
+                ("_outcome_reporting_guidance", OUTCOME_REPORTING_GUIDANCE),
                 ("_parallel_tool_call_guidance", PARALLEL_TOOL_CALL_GUIDANCE),
             ) if getattr(agent, flag, True)
         ]
